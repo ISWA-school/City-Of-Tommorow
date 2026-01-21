@@ -1,0 +1,449 @@
+[file name]: index.html
+[file content begin]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City of Tomorrow - SDG 11 Educational Card Game</title>
+    <style>
+        :root {
+            --primary: #2e8b57;
+            --secondary: #1a5c3a;
+            --accent: #f9a825;
+            --light: #f5f5f5;
+            --dark: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin: 1rem 0 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .sdg-highlight {
+            background-color: rgba(46, 139, 87, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-game-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .game-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .game-rules {
+            flex: 1;
+            min-width: 300px;
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        
+        .rule-list {
+            list-style-type: decimal;
+            padding-left: 1.5rem;
+        }
+        
+        .rule-list li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .additional-rules {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--primary);
+        }
+        
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .rule-item {
+            background: rgba(46, 139, 87, 0.05);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .cta-button:hover {
+            background-color: #e69500;
+        }
+        
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+        }
+        
+        .game-visual {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .card-example {
+            display: inline-block;
+            width: 200px;
+            height: 280px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            margin: 0 1rem;
+            padding: 1rem;
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+            color: var(--secondary);
+        }
+        
+        .card-description {
+            font-size: 0.9rem;
+        }
+        
+        .card-sustainable {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        }
+        
+        .card-unsustainable {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+        }
+        
+        @media (max-width: 768px) {
+            .card-game-details {
+                flex-direction: column;
+            }
+            
+            .card-example {
+                margin: 1rem 0;
+            }
+            
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>City of Tomorrow</h1>
+            <p class="tagline">An Educational Card Game About Sustainable Cities and Communities</p>
+            <p>Learn about UN Sustainable Development Goal 11 through interactive gameplay</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="section">
+            <h2>About SDG 11: Sustainable Cities and Communities</h2>
+            <div class="sdg-highlight">
+                <p>SDG 11 aims to make cities safe, resilient and sustainable. It has ten targets focused on creating better urban environments for everyone.</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">70%</div>
+                    <p>of the world's population lives in cities</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1.1B</div>
+                    <p>people lived in slums in 2022</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1B</div>
+                    <p>people are currently homeless or living in slums</p>
+                </div>
+            </div>
+            
+            <h3>Why This Matters</h3>
+            <p>Many people are suffering because of homelessness, non-sustainable lifestyles, lack of electricity, and insufficient green spaces which cause heat and polluted air.</p>
+            <p>We need to act on this goal quicker because currently about a billion people are homeless or living in slums, and if we don't act quicker that number will slowly increase.</p>
+            
+            <h3>Who Is Most Affected</h3>
+            <p>The people who live in places where pollution affects them severely, particularly those in areas with non-sustainable practices that harm the environment and public health.</p>
+        </section>
+        
+        <section class="section">
+            <h2>About the Card Game</h2>
+            <div class="card-game-details">
+                <div class="game-info">
+                    <h3>Game Concept</h3>
+                    <p>City of Tomorrow is an educational card game designed to teach players about sustainable urban development while having fun. The game focuses on SDG 11 concepts like sustainable public transport, green spaces, reducing pollution, and fixing homelessness.</p>
+                    
+                    <h3>Purpose</h3>
+                    <p>The purpose of our product is to spread awareness about urbanization challenges and sustainable solutions. It helps by teaching people about the issue of cities and pollution.</p>
+                    
+                    <h3>Target Audience</h3>
+                    <p>Our game is designed for people in our community who don't know about the UN Goals and don't know how to help or what to stop doing.</p>
+                    
+                    <h3>Materials</h3>
+                    <p>We use reused card materials to make the game sustainable, helping the environment by taking something not good for it and making an educational game that spreads awareness.</p>
+                    
+                    <button id="downloadRules" class="cta-button">Download Complete Game Rules</button>
+                </div>
+                
+                <div class="game-rules" id="rules">
+                    <h3>Game Rules</h3>
+                    <ol class="rule-list">
+                        <li>Your cards must be on the ground/table so everyone can see.</li>
+                        <li>You can't talk - you can only make hand gestures to communicate.</li>
+                        <li>You need to try to get the cards with the same meaning or idea.</li>
+                        <li>You can't give cards - only trade them.</li>
+                        <li>To win, you and the other players all need to have cards with the same idea or meaning.</li>
+                        <li>Finally, at the end you need to explain the idea of the cards and the effect (this is the only time you can talk).</li>
+                    </ol>
+                    
+                    <div class="additional-rules">
+                        <h3>Additional Rules</h3>
+                        <div class="rules-grid">
+                            <div class="rule-item">
+                                <h4>Player Setup</h4>
+                                <p>2-4 players • Each topic gets four cards • Players pick one topic each</p>
+                            </div>
+                            <div class="rule-item">
+                                <h4>Game Setup</h4>
+                                <p>All cards have to have the pictures facing down</p>
+                            </div>
+                            <div class="rule-item">
+                                <h4>Communication</h4>
+                                <p>No talking allowed during gameplay</p>
+                            </div>
+                            <div class="rule-item">
+                                <h4>Trading Rules</h4>
+                                <p>You can only swap cards around</p>
+                            </div>
+                            <div class="rule-item">
+                                <h4>Game Objective</h4>
+                                <p>Aim of the game is to match your topic to your cards</p>
+                            </div>
+                            <div class="rule-item">
+                                <h4>Winning Condition</h4>
+                                <p>Once everyone thinks they are done, flip cards over. If they build an image together, you all win. If not, you all lose.</p>
+                            </div>
+                            <div class="rule-item">
+                                <h4>Special Cases</h4>
+                                <p>2 players: Both get 2 topics each</p>
+                                <p>3 players: There is one invisible person that you can swap your cards with</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-visual">
+                <h3>Example Game Cards</h3>
+                <div class="card-example card-sustainable">
+                    <div class="card-title">Green Spaces</div>
+                    <div class="card-icon">🌳</div>
+                    <div class="card-description">Creating parks and green areas to improve air quality and provide recreation spaces for communities.</div>
+                </div>
+                <div class="card-example card-unsustainable">
+                    <div class="card-title">Air Pollution</div>
+                    <div class="card-icon">🏭</div>
+                    <div class="card-description">Industrial emissions and vehicle exhaust contributing to health problems and climate change.</div>
+                </div>
+                <div class="card-example card-sustainable">
+                    <div class="card-title">Public Transport</div>
+                    <div class="card-icon">🚆</div>
+                    <div class="card-description">Efficient, affordable transit systems that reduce traffic congestion and carbon emissions.</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>Why More Awareness Is Needed</h2>
+            <p>If people don't know about these issues, they can't take action. Without awareness of what's happening in our cities and communities, people cannot help create positive change.</p>
+            
+            <h3>How Our Game Helps</h3>
+            <p>Our product helps by teaching people about how people are getting pushed away from their homes because of air pollution or urbanization affecting their health. It addresses the need for a healthy climate and healthcare.</p>
+            <p>The finished product shows people that residents living in cities producing carbon and other greenhouse gases can make a change to help more needy people in the world - those in wars, with disabilities, the elderly, and children who need basic human needs.</p>
+        </section>
+        
+        <section class="section">
+            <h2>Get Involved</h2>
+            <p>Help us spread awareness about sustainable cities and communities. Play our game, share what you learn, and take action in your own community.</p>
+            <p>Remember: Small changes in our daily lives can contribute to creating more sustainable cities for everyone.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>City of Tomorrow - Educational Card Game</p>
+            <p>Focused on UN Sustainable Development Goal 11: Sustainable Cities and Communities</p>
+            <p>Made with reused materials to promote sustainability</p>
+        </div>
+    </footer>
+
+    <script>
+        // Download functionality for game rules
+        document.getElementById('downloadRules').addEventListener('click', function() {
+            // Create a simple text content for the rules
+            const rulesContent = `City of Tomorrow - Complete Game Rules
+
+BASIC RULES:
+1. Your cards must be on the ground/table so everyone can see.
+2. You can't talk - you can only make hand gestures to communicate.
+3. You need to try to get the cards with the same meaning or idea.
+4. You can't give cards - only trade them.
+5. To win, you and the other players all need to have cards with the same idea or meaning.
+6. Finally, at the end you need to explain the idea of the cards and the effect (this is the only time you can talk).
+
+ADDITIONAL RULES:
+• 2-4 players
+• Every topic gets four cards
+• Players pick one topic each
+• All cards have to have the pictures facing down
+• No talking during gameplay
+• You can only swap cards around
+• Aim of the game is to match your topic to your cards
+• Once everyone thinks they are done, flip your cards over
+• If cards build an image together, you all win
+• If cards don't build an image together, you all lose
+
+SPECIAL CASES:
+• 2 players: Both players get 2 topics each
+• 3 players: There is one invisible person that you can swap your cards with
+
+About the Game:
+City of Tomorrow is an educational card game focused on UN Sustainable Development Goal 11: Sustainable Cities and Communities. The game teaches players about sustainable urban development concepts while having fun.
+
+Materials:
+The game is made with reused card materials to promote sustainability.
+
+Target Audience:
+People in our community who don't know about the UN Goals and don't know how to help or what to stop doing.`;
+
+            // Create a Blob with the content
+            const blob = new Blob([rulesContent], { type: 'text/plain' });
+            
+            // Create a temporary URL for the Blob
+            const url = URL.createObjectURL(blob);
+            
+            // Create a temporary anchor element to trigger the download
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'City_of_Tomorrow_Complete_Game_Rules.txt';
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
+[file content end]
